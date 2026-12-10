@@ -1,46 +1,21 @@
-# Dhaka Beauty — Mobile-polished demo v5.0
+# osud.com — V6.0 mobile-first standalone demo
 
-A Bangla-language, client-facing static storefront demonstration built with HTML, CSS, and vanilla JavaScript.
+Open the folder in VS Code and use Live Server on `index.html`, or run `python -m http.server 5500` and visit http://localhost:5500. No build, package installation, upgrade script or previous folder required.
 
-## What's in the demo
-- Homepage, categories, searchable catalog, product detail gallery, and responsive product cards
-- Add-to-cart, quantity controls (including Bangla digit handling), persistent cart, cart totals
-- Coupon `S10` or `A20` for 10% off, delivery fees, checkout and demonstration order confirmation
-- Payment *selection* UI (bKash, Nagad, bank, card, cash on delivery). **No live payment processing**
-- Mobile bottom navigation, gallery thumbnails and fixed purchase button
+## Features
+- Two homepage category buttons; click again or use “সব দেখুন” to clear filtering. All eight original base demo products are shown initially.
+- Quick-order bottom sheet (mobile) / modal (desktop): choose size, enter Bangla or English quantity, live subtotal, add to cart or proceed directly to checkout. Direct checkout includes existing cart items.
+- Original sample base product names, sizes and prices; additional configurable SKU in `osud-variants.js` (60ml example is illustrative). The product detail page remains optional.
+- Persistent cart, max 99 per SKU, S10/A20 (both 10%), delivery inside Dhaka ৳80 / outside ৳130, payment selection, demo confirmation. No backend or real payment.
+- Header, footer, cart, checkout and product detail were reconstructed from the accessible V5 code, not a byte-for-byte copy of its CSS/markup. The V5 project is unchanged.
 
-## Local preview
-Open `index.html` with VS Code Live Server, or run a local static server in this folder:
+## Images
+Original WEBP files were listed on GitHub but could not be downloaded into this environment. The app tries local `assets/<id>.webp`, then the original public GitHub raw URL, then a bundled local illustrative SVG fallback. To use original images offline, copy the eight `.webp` files from the V5 `assets/` folder into this project's `assets/` folder. Google Fonts are optional online resources with system font fallbacks.
 
-```bash
-python -m http.server 5500
-```
+## Deploy
+Vercel: framework Other, root ./, no build command. Or upload the project contents to a static web host. Hash routes do not need server rewrite rules.
 
-Then visit http://localhost:5500.
+This is a client-preview demo. Replace all sample data, confirm medicine-sale compliance, and implement authenticated backend order handling, inventory, payment verification and production privacy/security before launch.
 
-## GitHub
-Create an empty repository, then in this directory:
-
-```bash
-git init
-git add .
-git commit -m "Dhaka Beauty mobile-polished demo v5"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/dhaka-beauty-demo.git
-git push -u origin main
-```
-
-If the repo already exists, simply copy the updated files over and run `git add . && git commit -m "Polish mobile product page" && git push`.
-
-## Vercel
-Import the GitHub repository at https://vercel.com/new . Set the framework preset to **Other**, root directory **./**, and leave the build command empty. The included `vercel.json` supports static deployment. Update the site by pushing new commits to the connected branch.
-
-## Testing (v5)
-- Browser automated checks on **320 / 375 / 390 / 768 / 1440 px** viewport widths.
-- Checked product thumbnails no longer overlap stock status/title, product image framing, mobile fixed bottom navigation and sticky purchase alignment.
-- Checked quantity `+`, cart update, coupon `S10`, and checkout page navigation.
-- Checked home, catalog, both categories, product detail, cart and checkout for horizontal overflow, visible `NaN`, and JavaScript runtime errors.
-- These are automated local tests; check the final deployed URL on a physical phone before sharing with a client.
-
-## Demo disclaimer
-All product images and information are illustrative. Orders are not sent to a server and real payments are not charged. Actual medicine sales may require legal/regulatory compliance and merchant/payment integrations.
+## Verification
+JavaScript syntax checks and in-memory Chromium UI smoke tests passed at 320, 375, 390, 768 and 1440 px: home/category counts, variant selection, quantity price, add to cart, direct checkout, coupon, outside-Dhaka delivery, order confirmation and horizontal overflow on home/checkout. Browser tests used mocked browser storage and local fallback image fixtures because normal browser navigation was restricted in the build environment. Test original image loading, persistence after reload and deployed site on a real phone before client delivery.
